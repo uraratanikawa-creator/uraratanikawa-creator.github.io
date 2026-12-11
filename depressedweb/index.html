@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기말 프로젝트 - 은둔형 외톨이 분석</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="intro-game-section">
+  <div class="game-stage">
+
+    <div class="game-visual" data-time="m">
+      <div class="room"></div>
+      <button class="obj" data-obj="kitchen">주방</button>
+      <button class="obj" data-obj="curtain" style="left:56.423%;top:22.942%;width:11.141%;height:24.927%">커튼</button>
+      <button class="obj" data-obj="tv" style="left:39.452%;top:13.893%;width:12.108%;height:25.907%">TV</button>
+      <button class="obj" data-obj="chest" style="left:40.465%;top:31.271%;width:12.42%;height:21.867%">옷장</button>
+      <button class="obj" data-obj="bed" style="left:53.049%;top:45.411%;width:24.984%;height:29.383%">침대</button>
+      <button class="obj" data-obj="door" style="left:35.738%;top:43.901%;width:9.141%;height:46.41%">문</button>
+      <div class="hero"><img alt="" src="images/hero-black.png"></div>
+    </div>
+
+    <div class="vignette"></div>
+    <button class="skip-btn" type="button">게임 건너뛰기 ▶▶</button>
+    <div class="gauge"><span>정신상태</span><div class="gauge-bar"><i></i></div></div>
+    <div class="day-label"></div>
+    <div class="game-text"></div>
+    <div class="choice-popup"><p class="choice-q"></p><div class="choice-list"></div></div>
+
+    <canvas class="noise" width="160" height="90"></canvas>
+
+    <h1 class="game-title">선택할 수 없는 아침</h1>
+    <button class="start-button" type="button">START</button>
+
+    <div class="gameover">
+      <p class="go-main">GAME OVER — 「선택 불능(은둔)」 상태에 도달했습니다.</p>
+      <p class="go-sub">당신은 결코 처음부터 게으른 것이 아니었습니다.</p>
+      <button class="scroll-arrow" type="button" aria-label="다음 섹션으로">▼</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 1. 노이즈 전환 (6쪽) -->
+<section class="sec sec-noise" id="sec-1">
+    <canvas class="bg-noise"></canvas>
+    <h1 class="noise-title reveal">다른 선택이 있었을까?</h1>
+</section>
+
+<!-- 2~3. 구겨진 종이가 펼쳐져 message.png 가 된다 (7~8쪽) -->
+<section class="unfold" id="unfold">
+    <div class="unfold-sticky">
+        <img class="uf-ball" src="images/paper.png" alt="구겨진 종이">
+        <img class="uf-note" src="images/message.png" alt="은둔형 외톨이(히키코모리) 문제는 단순히 개인의 게으름이나 의지의 문제가 아닙니다. 정신건강의학과에서 진단을 받은 당사자의 약 80% 이상이 어떤 형태로든 정신질환을 겪고 있는 것으로 나타났습니다.">
+    </div>
+</section>
+
+<!-- 4. 나무 3그루 + 그림에 올리면 나타나는 글 (9~11쪽) -->
+<section class="tree-story" id="tree-story">
+    <img class="tr tr1" src="images/tree.png" alt="">
+    <img class="tr tr2" src="images/tree.png" alt="">
+    <img class="tr tr3" src="images/tree.png" alt="">
+
+    <article class="ts ts1">
+        <div class="ts-fig" tabindex="0">
+            <img class="f1" src="images/fig-sorry.png" alt="고개를 숙인 주인공">
+            <span class="ts-hint">그림 위에 마우스를 올려 보세요</span>
+        </div>
+        <div class="ts-text">
+            <span class="percent-num">28%</span>
+            <h2 class="section-heading">신경성 장애<br>스트레스 관련 장애 및 신체표현성 장애</h2>
+            <p class="desc-text">적응장애, 공황장애, 강박장애, 사회불안장애(대인공포증), 범불안장애, PTSD(외상후 스트레스 장애) 등.</p>
+            <p class="desc-text">학교나 직장에서의 인간관계 갈등, 업무 스트레스, 급격한 환경 변화 등 일상생활에서의 강한 스트레스나 트라우마가 계기가 됩니다.</p>
+            <p class="desc-text">"다시 공황발작이 오면 어쩌지", "사람들이 나를 어떻게 볼까(사회불안)"와 같은 강한 불안과 공포감으로부터 스스로를 보호하기 위해 외출과 사회 참여를 피하게 되며, 결과적으로 은둔으로 이어지는 경우가 많습니다.</p>
+        </div>
+    </article>
+
+    <article class="ts ts2">
+        <div class="ts-fig" tabindex="0">
+            <img class="f2a" src="images/fig-sleep.png" alt="침대에서 자는 주인공">
+            <img class="f2b" src="images/hero-black.png" alt="서 있는 주인공">
+            <span class="ts-hint">그림 위에 마우스를 올려 보세요</span>
+        </div>
+        <div class="ts-text">
+            <span class="percent-num">26%</span>
+            <h2 class="section-heading">조현병, 조현병형 장애 및 망상성 장애</h2>
+            <p class="sub-heading">조현병, 망상장애 등.</p>
+            <p class="desc-text">뇌 기능 및 정보 처리 능력의 균형이 깨지면서 "나를 욕하는 것 같다", "감시당하고 있다"와 같은 환각이나 망상이 나타나거나, 의욕이 떨어지고 아무것도 하기 싫어지는 증상(음성증상)이 발생합니다.</p>
+            <p class="desc-text">현실에 적응하거나 타인과 소통하는 것이 매우 어려워지기 때문에, 타인의 시선을 피해 집에 머물 수밖에 없는 상태에 빠지기 쉽습니다.</p>
+        </div>
+    </article>
+
+    <article class="ts ts3">
+        <div class="ts-fig" tabindex="0">
+            <img class="f3" src="images/fig-work.png" alt="의자에 앉은 주인공">
+            <span class="ts-hint">그림 위에 마우스를 올려 보세요</span>
+        </div>
+        <div class="ts-text">
+            <span class="percent-num">23%</span>
+            <h2 class="section-heading">심리적 발달장애 / 발달장애</h2>
+             <p class="sub-heading">자폐스펙트럼장애(ASD), 주의력결핍 과잉행동장애(ADHD), 학습장애(LD) 등의 발달장애</p>
+            <p class="desc-text">타고난 뇌의 특성으로 인해 "눈치껏 분위기를 파악하는 것이 어렵다", "의사소통에서 오해를 자주 산다", "건망증이나 실수가 많다"와 같은 어려움을 겪기 쉽습니다.</p>
+            <p class="desc-text">그 결과 학교나 직장에서 실패 경험과 고립이 쌓이게 되고, 심신이 지친 끝에 이차적 장애(우울증 등)가 발생하여 은둔으로 이어지는 경우가 많습니다.</p>
+        </div>
+    </article>
+</section>
+
+<!-- 5. 노이즈 전환 (12쪽) -->
+
+<!-- 6. 하트: 왜 히키코모리가 될까? (13~20쪽) -->
+<section class="heart-flow" id="heart-flow" data-step="0">
+    <div class="heart-sticky">
+        <canvas class="bg-noise heart-noise"></canvas>
+        <h2 class="heart-title">왜 히키코모리가 될까?</h2>
+        <svg class="heart" viewBox="0 0 200 175" aria-hidden="true"><defs><clipPath id="hc"><path d="M100 165 C100 165 8 100 8 55 C8 25 32 8 55 8 C75 8 92 20 100 38 C108 20 125 8 145 8 C168 8 192 25 192 55 C192 100 100 165 100 165Z"/></clipPath></defs><g class="wd w1" style="--c:#495527;--dx:30px;--dy:-26px;--rot:8deg"><path d="M100 92 L100.0 -208.0 L312.1 -120.1 L400.0 92.0 Z" clip-path="url(#hc)"/></g><g class="wd w2" style="--c:#dfc89c;--dx:34px;--dy:28px;--rot:-6deg"><path d="M100 92 L400.0 92.0 L312.1 304.1 L100.0 392.0 Z" clip-path="url(#hc)"/></g><g class="wd w3" style="--c:#7d588c;--dx:-10px;--dy:40px;--rot:10deg"><path d="M100 92 L100.0 392.0 L-50.0 351.8 L-159.8 242.0 Z" clip-path="url(#hc)"/></g><g class="wd w4" style="--c:#6377a9;--dx:-28px;--dy:6px;--rot:-10deg"><path d="M100 92 L-159.8 242.0 L-197.4 131.2 L-189.8 14.4 Z" clip-path="url(#hc)"/></g><g class="wd w5" style="--c:#d4d6d0;--dx:-28px;--dy:-24px;--rot:8deg"><path d="M100 92 L-189.8 14.4 L-145.7 -80.1 L-72.1 -153.7 Z" clip-path="url(#hc)"/></g><g class="wd w6" style="--c:#b88ac4;--dx:-24px;--dy:-38px;--rot:-8deg"><path d="M100 92 L-72.1 -153.7 L9.8 -194.1 L100.0 -208.0 Z" clip-path="url(#hc)"/></g></svg>
+        <div class="heart-texts"><div class="h-text" data-for="1"><p><em>히키코모리</em>가 되는 이유는 다양합니다.</p><p>그 중에서도 실제 <em>히키코모리</em> 사람들의 인터뷰를 하면 사람 커뮤니티에서 나가버리거나 인간관계, 환경이 안 좋은 경우에 <em>히키코모리</em>가 되는 일이 많다고 볼 수 있다.</p></div><div class="h-text" data-for="2"><h3>1. 퇴직 (약 21.5%)</h3><p>과도한 업무, 직장 내 괴롭힘(갑질), 정신적· 체력적 한계로 인해 어쩔 수 없이 퇴사하거나, 개인 사정 및 회사 사정으로 일을 그만둔 후 발생합니다.</p><p>구체적인 상황: 퇴직으로 인해 사회적 역할, 일상의 루틴, 경제적 수입을 한순간에 잃게 되면서 "나는 사회에 필요 없는 존재"라는 무력감과 패배감에 휩싸이게 됩니다. 재취업에 대한 두려움이나 심리적 에너지 고갈로 인해 구직 활동을 시작하지 못하고, 그대로 집에 머물게 되는 경우가 많습니다.</p></div><div class="h-text" data-for="3"><h3>2. 인간관계가 잘 되지 않음 (약 20.5%)</h3><p>직장, 학교, 가정, 혹은 친구 관계에서의 소통 부재, 고립, 따돌림(이메), 비난이나 오해 등이 원인이 됩니다.</p><p>구체적인 상황: "또 타인에게 상처받을지도 모른다", "남들의 시선과 평가가 두렵다"라는 강한 대인 불신과 대인공포가 생깁니다. 사람과 관계를 맺는 것 자체가 극심한 스트레스이자 공포로 다가오기 때문에, 외부와의 접촉을 차단하고 스스로를 보호하기 위해 방 안으로 들어가게 됩니다.</p></div><div class="h-text" data-for="4"><h3>3. 중학교 시절의 등교 거부 (약 18%)</h3><p>학업 스트레스, 교우 관계에서의 갈등, 집단 따돌림, 혹은 선생님과의 마찰 등으로 인해 중학교 시기에 학교를 다니지 못하게 된 경험입니다.</p><p>구체적인 상황: 중학생 시기는 자아 정체성과 사회성을 형성하는 매우 중요한 시기입니다. 이 시기에 학교라는 사회에 적응하지 못하고 자존감이 크게 낮아지면, 고등학교 진학이나 성인이 된 이후에도 사회 진출에 대한 두려움이 이어져 장기적인 은둔으로 연결되기 쉽습니다.</p></div><div class="h-text" data-for="5"><h3>4. 학교에 적응하지 못함 (약 12.5%)</h3><p>학교의 분위기, 규율, 집단생활, 혹은 교육 방식이 본인의 성향이나 특성과 맞지 않아 소외감을 느끼는 환경입니다.</p><p>구체적인 상황: "어디에도 내가 속할 곳이 없다"는 고립감을 느끼며, 무리하게 집단에 맞추려다 심신이 지치게 됩니다. 결국 학교라는 공간 자체에 거부감을 느끼고 등교를 포기한 채 집에서 보내는 시간이 길어지게 됩니다.</p></div><div class="h-text" data-for="6"><h3>5. 질병 (약 11.5%)</h3><p>신체적 질환(난치병, 만성 통증, 신체 장애 등)이나 정신적 질환으로 인해 정상적인 사회생활이 어려워진 상황입니다.</p><p>구체적인 상황: 통증이나 컨디션 난조로 외출 자체가 힘들어지거나, "아픈 모습을 남에게 보이고 싶지 않다"는 수치심, 그리고 건강을 잃었다는 절망감으로 인해 외부 세계와 담을 쌓고 은둔하게 됩니다.</p></div><div class="h-text" data-for="7"><h3>6. 직장에 적응하지 못함 (약 11%)</h3><p>기업 문화, 불합리한 조직 체계, 과도한 실적 압박, 직장 동료와의 성격 차이 등으로 인해 회사 생활에 적응하지 못하는 환경입니다.</p><p>구체적인 상황: 사회인으로서 요구되는 역할과 책임감에 눌려 중압감을 느끼고, 매일 출근하는 것 자체가 고통이 됩니다. 결국 적응에 실패했다는 자괴감과 함께 회사나 사회로 다시 나가는 것에 대한 강한 공포를 느끼며 은둔을 선택하게 됩니다.</p></div></div>
+    </div>
+</section>
+
+<!-- 7. 책 선택(좌우 슬라이드) → 펼친 책(셀프체크) → 결과 → 약봉지 → 치료 방법 (20~70쪽) -->
+<section class="clinic" id="book-section" data-view="book">
+
+    <div class="v v-book">
+        <div class="bk-slider" tabindex="0"><div class="bk-track"></div></div>
+        <div class="bk-nav"><button class="bk-prev" type="button" aria-label="이전 책">◀</button><span class="bk-count"></span><button class="bk-next" type="button" aria-label="다음 책">▶</button></div>
+        <p class="bk-hint">좌우로 밀어서 다음 책을 확인하세요 · 책을 누르면 열립니다</p>
+    </div>
+
+    <div class="v v-open">
+        <div class="ob" id="ob-check"></div>
+        <button class="back-btn to-books" type="button">← 책 고르기</button>
+    </div>
+
+    <div class="v v-result">
+        <div class="ob" id="ob-result"></div>
+        <button class="back-btn to-check" type="button">← 다시 체크하기</button>
+    </div>
+
+    <div class="v v-bag">
+        <img class="bag-hand" src="images/hand.png" alt="">
+        <div class="bag">
+            <img src="images/bag.png" alt="약봉지">
+            <span class="bag-label"></span>
+            <svg viewBox="0 0 697 697" aria-label="약을 하나 선택해 주세요">
+                <circle class="pl pl-yellow" data-pill="3" cx="452" cy="495" r="78"/>
+                <ellipse class="pl pl-green" data-pill="0" cx="415" cy="230" rx="188" ry="60" transform="rotate(7 415 230)"/>
+                <line class="pl pl-purple" data-pill="1" x1="190" y1="312" x2="238" y2="498"/>
+                <line class="pl pl-blue" data-pill="2" x1="268" y1="345" x2="385" y2="488"/>
+            </svg>
+        </div>
+        <p class="bag-hint">약을 하나씩 눌러 치료 방법을 확인해 보세요</p>
+        <button class="back-btn to-books" type="button">← 다른 책 보기</button>
+    </div>
+
+    <div class="v v-pill">
+        <div class="pill-box">
+            <img class="pill-img" src="" alt="">
+            <div class="pill-text"><h3></h3><p></p></div>
+        </div>
+        <button class="back-btn to-bag" type="button">← 약봉지로</button>
+    </div>
+</section>
+
+<!-- 9. 말풍선 대화: 클릭할 때마다 한 줄씩 (71~75쪽) -->
+<section class="chat" id="chat-section">
+    <div class="chat-screen"></div>
+    <p class="chat-hint">화면을 클릭하세요 ▼</p>
+</section>
+
+<!-- 10. 마지막: 스위치를 누르면 밝아지고, 다시 누르면 어둠으로 돌아간다 (76~77쪽) -->
+<section class="sec sec-last" id="last-section" data-state="dark">
+    <canvas class="bg-noise"></canvas>
+    <div class="last-paper">
+        <img class="lp lp-dark" src="images/last.png" alt="&quot;그냥 의지가 부족해서 응석 부리는 거 아니야?&quot; &quot;남들은 다 힘들어도 참고 사회생활 하는데...&quot; &quot;방에만 갇혀서 편하게 쉬니까 좋겠네.&quot; &quot;마음만 먹으면 언제든 나올 수 있잖아.&quot;">
+        <img class="lp lp-bright" src="images/last2.png" alt="은둔은 결코 '게으름'이나 '개인의 성격 문제'가 아닙니다. 한계를 넘어선 마음이 더 이상 상처받지 않기 위해 세운 마지막 방어벽입니다.">
+    </div>
+    <button class="light-switch" type="button" aria-label="스위치" aria-pressed="false"><i class="sw-top"></i><i class="sw-bot"></i></button>
+</section>
+
+<script src="js/script.js"></script>
+</body>
+</html>
