@@ -1,1 +1,0 @@
-# uraratanikawa-creator.github.io
